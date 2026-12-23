@@ -1,0 +1,53 @@
+{
+  "packages": [
+    {
+      "id": "Zerberuz.Analyzers",
+      "project": "src/Zerberuz.Analyzers/Zerberuz.Analyzers.csproj",
+      "kind": "analyzer",
+      "frameworks": []
+    },
+    {
+      "id": "Zerberuz.Cli",
+      "project": "src/Zerberuz.Cli/Zerberuz.Cli.csproj",
+      "kind": "tool",
+      "frameworks": [
+        "net8.0"
+      ]
+    },
+    {
+      "id": "Zerberuz.Server.Contracts",
+      "project": "src/Zerberuz.Server.Contracts/Zerberuz.Server.Contracts.csproj",
+      "kind": "library",
+      "frameworks": [
+        "netstandard2.0"
+      ]
+    },
+    {
+      "id": "Zerberuz.Server",
+      "project": "src/Zerberuz.Server/Zerberuz.Server.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0"
+      ]
+    }
+  ],
+  "excludedProjects": [
+    "benchmarks/Zerberuz.Benchmarks/Zerberuz.Benchmarks.csproj",
+    "samples/Zerberuz.Samples.Basic/Zerberuz.Samples.Basic.csproj",
+    "src/Zerberuz.Analyzers.Configuration/Zerberuz.Analyzers.Configuration.csproj",
+    "src/Zerberuz.Analyzers.Core/Zerberuz.Analyzers.Core.csproj",
+    "src/Zerberuz.Analyzers.Rules/Zerberuz.Analyzers.Rules.csproj",
+    "tests/Zerberuz.Analyzers.Configuration.Tests/Zerberuz.Analyzers.Configuration.Tests.csproj",
+    "tests/Zerberuz.Analyzers.Core.Tests/Zerberuz.Analyzers.Core.Tests.csproj",
+    "tests/Zerberuz.Analyzers.Rules.Tests/Zerberuz.Analyzers.Rules.Tests.csproj",
+    "tests/Zerberuz.Analyzers.Tests/Zerberuz.Analyzers.Tests.csproj",
+    "tests/Zerberuz.Cli.Tests/Zerberuz.Cli.Tests.csproj",
+    "tests/Zerberuz.Server.Tests/Zerberuz.Server.Tests.csproj"
+  ],
+  "coverage": {
+    "lineMinimum": 0,
+    "branchMinimum": 0,
+    "baselineEvidence": "The original Zerberuz workflow ran the full solution test suite and defined no line or branch coverage threshold. Cobertura is collected for the shared profile evidence only. EC-361.",
+    "report": "artifacts/coverage/coverage.cobertura.xml"
+  }
+}

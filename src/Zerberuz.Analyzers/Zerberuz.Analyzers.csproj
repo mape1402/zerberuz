@@ -8,6 +8,8 @@
     <PackageTags>roslyn;analyzers;diagnostics;architecture;naming;code-quality;dotnet</PackageTags>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeAnalyzerPackageAssets</TargetsForTfmSpecificContentInPackage>
     <NoWarn>$(NoWarn);RS1036;RS2008</NoWarn>
   </PropertyGroup>
 
@@ -21,7 +23,12 @@
     <ProjectReference Include="..\Zerberuz.Analyzers.Rules\Zerberuz.Analyzers.Rules.csproj" PrivateAssets="all" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
-  </ItemGroup>
+  <Target Name="IncludeAnalyzerPackageAssets">
+    <Error Condition="!Exists('$(TargetPath)')" Text="Build the framework-specific analyzer before packing: $(TargetPath)" />
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(TargetDir)*.dll;$(TargetDir)*.pdb"
+                              Exclude="$(TargetDir)Microsoft.CodeAnalysis*;$(TargetDir)System.Collections.Immutable.*;$(TargetDir)System.Reflection.Metadata.*"
+                              PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
 </Project>

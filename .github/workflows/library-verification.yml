@@ -58,6 +58,9 @@ jobs:
       - name: Run the original Zerberuz solution tests
         if: ${{ !inputs.verify-release }}
         run: python eng/verify.py test
+      - name: Verify actual analyzer package and isolated compiler consumer
+        if: ${{ !inputs.verify-release }}
+        run: python eng/verify_analyzer_package.py
       - name: Verify release branch, marker, and source
         if: inputs.verify-release
         run: python eng/release_verify.py
@@ -70,4 +73,5 @@ jobs:
             artifacts/coverage/
             artifacts/test-results/
             artifacts/security/
+            artifacts/analyzer-package/
           if-no-files-found: warn

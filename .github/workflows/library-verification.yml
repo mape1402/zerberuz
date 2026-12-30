@@ -46,6 +46,9 @@ jobs:
       - name: Restore
         if: ${{ !inputs.verify-release }}
         run: python eng/verify.py restore
+      - name: Audit the complete restored dependency graph
+        if: ${{ !inputs.verify-release }}
+        run: python eng/audit.py
       - name: Build every solution project
         if: ${{ !inputs.verify-release }}
         run: python eng/verify.py build

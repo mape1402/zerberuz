@@ -58,7 +58,7 @@ jobs:
       - name: Run the original Zerberuz solution tests
         if: ${{ !inputs.verify-release }}
         run: python eng/verify.py test
-      - name: Verify actual analyzer package and isolated compiler consumer
+      - name: Verify shipping packages and isolated consumers
         if: ${{ !inputs.verify-release }}
         run: python eng/verify_analyzer_package.py
       - name: Verify release branch, marker, and source

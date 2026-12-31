@@ -1,4 +1,4 @@
-"""Pack real source outputs and exercise the installed analyzer without publishing."""
+"""Pack shipping outputs and exercise isolated analyzer and public contracts consumers."""
 import hashlib
 import json
 import os
@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from verify import ROOT, version_arguments
+from verify_contracts_package import qualify as qualify_contracts
 
 
 def main():
@@ -117,11 +118,13 @@ def main():
             shutil.copyfile(consumer / name, retained / name)
         shutil.copyfile(consumer / 'obj/project.assets.json', retained / 'project.assets.json')
 
+    contracts = qualify_contracts(feed, package_version, output / 'contracts-consumers')
     summary = {'packageVersion': package_version, 'packages': sorted(actual),
                'consumerFrameworks': ['net8.0'], 'expectedDiagnostic': 'ZBZ001',
                'validConsumerBuild': True, 'lockedRestore': True,
                'analyzerSha256': hashlib.sha256(analyzer.read_bytes()).hexdigest(),
-               'requiredAnalyzerAssets': sorted(required), 'symbols': symbols.name}
+               'requiredAnalyzerAssets': sorted(required), 'symbols': symbols.name,
+               'contractsConsumers': contracts}
     (output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

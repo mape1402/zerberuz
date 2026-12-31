@@ -6,9 +6,19 @@
     <Title>Zerberuz.Server.Contracts</Title>
     <Description>Shared contracts for Zerberuz rule payloads, profile versions, and diagnostic help content.</Description>
     <PackageTags>zerberuz;contracts;diagnostics;rules;roslyn;analyzers</PackageTags>
+    <!-- The only runtime project dependency is bundled below; retain its transitive source reference. -->
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeRulesContractAssembly</TargetsForTfmSpecificBuildOutput>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Zerberuz.Analyzers.Rules\Zerberuz.Analyzers.Rules.csproj" />
   </ItemGroup>
+
+  <Target Name="IncludeRulesContractAssembly">
+    <Error Condition="!Exists('$(TargetDir)Zerberuz.Analyzers.Rules.dll')" Text="Build the framework-specific contract dependencies before packing: $(TargetDir)Zerberuz.Analyzers.Rules.dll" />
+    <ItemGroup>
+      <BuildOutputInPackage Include="$(TargetDir)Zerberuz.Analyzers.Rules.dll" />
+    </ItemGroup>
+  </Target>
 </Project>
